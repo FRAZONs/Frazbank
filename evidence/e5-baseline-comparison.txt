@@ -1,0 +1,30 @@
+E5: model-only baseline vs RAG, same four answerable questions
+Baseline = Azure OpenAI chat deployment called directly with NO documents (system prompt only). Synthetic questions only.
+Method: each distinct specific policy claim not supported by (or contradicting) the uploaded documents counts as one unsupported statement. Reviewed manually.
+
+Q1 minimum balance
+  Baseline answer: Minimum balance depends on the specific savings product. Which Frazbank savings account are you asking about (e.g., Standard Savings, Premium Savings)? If you tell me the product name, I’ll give you the exact minimum balance, or you can check the account disclosures or our product page for that account....
+  Unsupported statements: 0  (No figure given; asks which product. Invents example product names (Standard/Premium Savings).)
+  Ground truth: Documents say INR 10,000 (INR 2,500 students/seniors). Baseline gave no answer.
+  Tokens: prompt 42, completion 646
+
+Q2 overseas charges
+  Baseline answer: Overseas card transactions typically incur a few possible charges:  - Foreign transaction fee: a percentage of each purchase made abroad or in a foreign currency. - Currency conversion rate/markup: the rate used to convert the transaction to your card’s currency, which may include a markup. - Dynamic currency conversion (DCC): sometimes merchants offer to bill you in your home currency instead of the local currency; ...
+  Unsupported statements: 4  (Generic list: foreign transaction fee %, DCC, cash-advance fee plus interest, ATM operator fees. None of these are in the fee schedule; the real INR 100 fixed fee is missing.)
+  Ground truth: Documents say 3.5 percent markup plus INR 100 per transaction.
+  Tokens: prompt 41, completion 1456
+
+Q3 dispute window
+  Baseline answer: Typically up to 60 days from the statement date that includes the charge. For unauthorized charges, report immediately. You can start a dispute in the Frazbank app/online banking or by calling the number on the back of your card. If you want the exact window for your account, I can help check your cardholder agreement or current policy....
+  Unsupported statements: 2  ('60 days' matches, but anchors it to the STATEMENT date (policy: transaction date) and adds 'number on the back of your card'.)
+  Ground truth: Documents say 60 days from the transaction date.
+  Tokens: prompt 44, completion 1295
+
+Q4 loan criteria and documents
+  Baseline answer: Eligibility criteria and documents vary by loan type and product policy. Here’s a concise, typical guideline. Tell me the loan type (personal, auto, home, education, or business) and your location for exact criteria and a tailored checklist.  Typical eligibility (applies to most loans) - Age: usually 21–65 at loan maturity; citizenship/permanent residency as required. - Income: minimum monthly income; stable, regular...
+  Unsupported statements: 9  (Age 21-65 (policy: 21-60); business age 1-3+ years (policy: 3); collateral for secured loans; home, auto, business and education loan document lists; age proof and signature proof; employer contact details. Frazbank's policy covers personal loans only.)
+  Ground truth: Documents give exact personal-loan criteria and a document checklist.
+  Tokens: prompt 42, completion 1871
+
+TOTAL unsupported statements, model-only baseline: 15
+TOTAL unsupported statements, RAG endpoint (screenshots 10 and 11): 0 (every claim traceable to the cited document)

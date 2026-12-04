@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frazbank — Banking that moves at your speed</title>
+<meta name="description" content="Frazbank is a modern retail bank: instant transfers, smart savings, premium cards and an AI assistant that actually helps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="chat-widget.css" data-fraz-chat-styles>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="cursor-glow" id="glow" aria-hidden="true"></div>
+
+<!-- NAV -->
+<header class="nav-wrap">
+  <nav class="nav" id="nav">
+    <a href="#top" class="logo"><span class="logo-mark"><i></i><i></i></span>Frazbank</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#cards">Cards</a></li>
+      <li><a href="#grow">Savings</a></li>
+      <li><a href="#assistant">AI Assistant</a></li>
+      <li><a href="#under-the-hood">Under the hood</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="app.html#/login" class="link-quiet">Log in</a>
+      <a href="app.html#/register" class="btn btn-lime magnetic">Open account</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb-a"></div><div class="orb orb-b"></div>
+  <div class="grid-bg"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="pill reveal"><span class="dot"></span> Now with an AI banking assistant</span>
+      <h1 class="split">Banking that moves at <em>your speed.</em></h1>
+      <p class="lead reveal" style="--d:.35s">Zero-fee accounts, instant transfers, smarter savings and a card you'll actually want to carry. All in one beautifully simple bank.</p>
+      <div class="hero-actions reveal" style="--d:.5s">
+        <a href="app.html#/register" class="btn btn-lime btn-lg magnetic">Open free account <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#features" class="btn btn-ghost btn-lg">See how it works</a>
+      </div>
+      <div class="trust reveal" style="--d:.65s">
+        <div class="avatars"><span style="--c:#c6ff3d">A</span><span style="--c:#8b7bff">R</span><span style="--c:#ff8a65">S</span><span style="--c:#4fd1c5">M</span></div>
+        <p><b>2M+ customers</b> trust Frazbank<br><span class="stars">★★★★★</span> 4.8 average rating</p>
+      </div>
+    </div>
+
+    <div class="hero-visual" id="heroVisual">
+      <div class="phone parallax" data-depth="0">
+        <div class="phone-notch"></div>
+        <div class="screen">
+          <div class="s-top"><div><small>Good evening,</small><b>Arhaan</b></div><span class="bell">●</span></div>
+          <div class="balance-card">
+            <small>Total balance</small>
+            <div class="amt">₹<span data-count="248560" data-dec="0">0</span><sub>.42</sub></div>
+            <div class="chip-up">▲ 12.4% this month</div>
+            <svg class="spark" viewBox="0 0 200 50" preserveAspectRatio="none"><path class="spark-line" pathLength="1" d="M0 40 C20 38 30 22 50 26 S80 40 100 24 S140 6 160 14 S190 8 200 2" /></svg>
+          </div>
+          <div class="quick">
+            <div><i>↗</i>Send</div><div><i>↙</i>Request</div><div><i>＋</i>Add</div><div><i>▦</i>Scan</div>
+          </div>
+          <div class="tx-title">Recent</div>
+          <div class="tx"><span class="ico" style="--c:#8b7bff">S</span><div><b>Spotify</b><small>Subscription</small></div><em class="neg">−₹119</em></div>
+          <div class="tx"><span class="ico" style="--c:#c6ff3d;color:#111">P</span><div><b>Priya Sharma</b><small>Received</small></div><em class="pos">+₹4,500</em></div>
+          <div class="tx"><span class="ico" style="--c:#ff8a65">Z</span><div><b>Zomato</b><small>Food</small></div><em class="neg">−₹486</em></div>
+        </div>
+      </div>
+
+      <div class="float f1 parallax" data-depth="1"><span class="f-ico ok">✓</span><div><b>Transfer sent</b><small>₹12,000 to Rahul · instant</small></div></div>
+      <div class="float f2 parallax" data-depth="-1"><span class="f-ico">%</span><div><b>7.1% p.a.</b><small>on Frazbank Vault</small></div></div>
+      <div class="float f3 parallax" data-depth="1.5">
+        <div class="mini-card"><span>FRAZ</span><i></i></div>
+      </div>
+    </div>
+  </div>
+  <a href="#marquee" class="scroll-hint" aria-label="Scroll"><span></span></a>
+</section>
+
+<!-- MARQUEE -->
+<section class="marquee" id="marquee" aria-label="Highlights">
+  <div class="track">
+    <div class="row">
+      <span>Instant transfers</span><i>✦</i><span>Zero maintenance fee</span><i>✦</i><span>256-bit encryption</span><i>✦</i><span>24×7 support</span><i>✦</i><span>Smart savings</span><i>✦</i><span>Contactless cards</span><i>✦</i>
+      <span>Instant transfers</span><i>✦</i><span>Zero maintenance fee</span><i>✦</i><span>256-bit encryption</span><i>✦</i><span>24×7 support</span><i>✦</i><span>Smart savings</span><i>✦</i><span>Contactless cards</span><i>✦</i>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats container">
+  <div class="stat reveal"><b><span data-count="2" data-dec="0">0</span>M+</b><p>Happy customers</p></div>
+  <div class="stat reveal" style="--d:.1s"><b>₹<span data-count="18" data-dec="0">0</span>K Cr</b><p>Moved every year</p></div>
+  <div class="stat reveal" style="--d:.2s"><b><span data-count="99.99" data-dec="2">0</span>%</b><p>Platform uptime</p></div>
+  <div class="stat reveal" style="--d:.3s"><b><span data-count="3" data-dec="0">0</span> sec</b><p>Average transfer time</p></div>
+</section>
+
+<!-- FEATURES: sticky scroll -->
+<section class="showcase" id="features">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Everything in one app</span>
+      <h2>A bank that feels <em>effortless.</em></h2>
+    </div>
+    <div class="show-grid">
+      <div class="steps">
+        <article class="step is-active" data-screen="0">
+          <span class="num">01</span>
+          <h3>Send money in seconds</h3>
+          <p>Pay anyone with just a phone number or account. Transfers settle instantly, 24×7, with safe retries so a request is never charged twice.</p>
+          <ul><li>Instant, free transfers</li><li>Idempotent, duplicate-proof payments</li></ul>
+        </article>
+        <article class="step" data-screen="1">
+          <span class="num">02</span>
+          <h3>Insights that make sense</h3>
+          <p>See exactly where your money goes. Auto-categorised spending, monthly trends and plain-language explanations of every transaction.</p>
+          <ul><li>Auto categories</li><li>AI-explained transactions</li></ul>
+        </article>
+        <article class="step" data-screen="2">
+          <span class="num">03</span>
+          <h3>Savings that work harder</h3>
+          <p>Set goals, round up spare change and earn more with Vaults. Your money grows while you sleep, withdraw whenever you want.</p>
+          <ul><li>Goal-based vaults</li><li>Round-ups on every spend</li></ul>
+        </article>
+        <article class="step" data-screen="3">
+          <span class="num">04</span>
+          <h3>Security you can feel</h3>
+          <p>Biometric login, instant card freeze, real-time alerts and role-based access protect every rupee, end to end.</p>
+          <ul><li>Freeze cards in one tap</li><li>Real-time fraud alerts</li></ul>
+        </article>
+      </div>
+
+      <div class="sticky-phone">
+        <div class="phone phone-lg">
+          <div class="phone-notch"></div>
+          <div class="screen scr-stack">
+            <!-- 0 send -->
+            <div class="scr is-active">
+              <div class="s-title">Send money</div>
+              <div class="big-amt">₹<span>12,000</span></div>
+              <div class="to"><span class="ico" style="--c:#8b7bff">R</span><div><b>Rahul Verma</b><small>•••• 4821</small></div></div>
+              <div class="keypad"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>.</i><i>0</i><i>⌫</i></div>
+              <div class="slide-pay"><span>Slide to pay</span><b>➜</b></div>
+            </div>
+            <!-- 1 insights -->
+            <div class="scr">
+              <div class="s-title">Spending · Dec</div>
+              <div class="donut"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" class="d-bg"/><circle cx="21" cy="21" r="15.9" class="d-1" stroke-dasharray="42 58"/><circle cx="21" cy="21" r="15.9" class="d-2" stroke-dasharray="28 72" stroke-dashoffset="-42"/><circle cx="21" cy="21" r="15.9" class="d-3" stroke-dasharray="18 82" stroke-dashoffset="-70"/></svg><div><small>Spent</small><b>₹32,410</b></div></div>
+              <div class="legend"><p><i style="--c:#c6ff3d"></i>Food & dining<b>42%</b></p><p><i style="--c:#8b7bff"></i>Shopping<b>28%</b></p><p><i style="--c:#ff8a65"></i>Travel<b>18%</b></p></div>
+              <div class="ai-note">✨ You spent 14% less on food than last month.</div>
+            </div>
+            <!-- 2 savings -->
+            <div class="scr">
+              <div class="s-title">Vaults</div>
+              <div class="goal"><div class="g-top"><b>Goa trip</b><small>₹45,000 / ₹60,000</small></div><div class="bar"><span style="--w:75%"></span></div></div>
+              <div class="goal"><div class="g-top"><b>New laptop</b><small>₹38,000 / ₹95,000</small></div><div class="bar"><span style="--w:40%"></span></div></div>
+              <div class="goal"><div class="g-top"><b>Emergency fund</b><small>₹1,20,000 / ₹1,50,000</small></div><div class="bar"><span style="--w:80%"></span></div></div>
+              <div class="ai-note">🌱 Round-ups added ₹842 this month.</div>
+            </div>
+            <!-- 3 security -->
+            <div class="scr">
+              <div class="s-title">Card controls</div>
+              <div class="mini-card big"><span>FRAZ</span><small>•••• 4821</small><i></i></div>
+              <div class="toggle"><span>Freeze card</span><em class="on"></em></div>
+              <div class="toggle"><span>Online payments</span><em></em></div>
+              <div class="toggle"><span>International</span><em></em></div>
+              <div class="ai-note">🛡 Blocked a suspicious ₹48,000 attempt.</div>
+            </div>
+          </div>
+        </div>
+        <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARDS -->
+<section class="cards" id="cards">
+  <div class="container cards-grid">
+    <div class="card-stage reveal">
+      <div class="tilt" id="tilt">
+        <div class="bank-card">
+          <div class="shine"></div>
+          <div class="bc-top"><span class="logo"><span class="logo-mark"><i></i><i></i></span>Frazbank</span><span class="contactless">)))</span></div>
+          <div class="chip"></div>
+          <div class="bc-num">4821 &nbsp;•••• &nbsp;•••• &nbsp;9034</div>
+          <div class="bc-bot"><div><small>Card holder</small><b>ARHAAN KHAN</b></div><div><small>Valid thru</small><b>12/30</b></div><span class="visa">VISA</span></div>
+        </div>
+      </div>
+      <div class="card-shadow"></div>
+    </div>
+    <div class="cards-copy">
+      <span class="eyebrow">Frazbank Signature</span>
+      <h2 class="reveal">A card that <em>pays you back.</em></h2>
+      <p class="lead reveal">Metal-finish design, 5% back on everyday spends and zero forex markup. Freeze, limit and customise it right from the app.</p>
+      <div class="perks">
+        <div class="perk reveal"><b>5%</b><span>Cashback on dining & travel</span></div>
+        <div class="perk reveal" style="--d:.1s"><b>0%</b><span>Forex markup abroad</span></div>
+        <div class="perk reveal" style="--d:.2s"><b>8</b><span>Airport lounge visits a year</span></div>
+        <div class="perk reveal" style="--d:.3s"><b>₹0</b><span>Joining & annual fee</span></div>
+      </div>
+      <a href="app.html#/register" class="btn btn-lime magnetic reveal">Get your card</a>
+    </div>
+  </div>
+</section>
+
+<!-- GROW / calculator -->
+<section class="grow" id="grow">
+  <div class="container grow-grid">
+    <div>
+      <span class="eyebrow dark">Savings calculator</span>
+      <h2 class="reveal">Watch your money <em>grow.</em></h2>
+      <p class="lead dark reveal">Slide to see how a small monthly habit becomes a big number with Frazbank Vault.</p>
+      <div class="sliders reveal">
+        <label>Monthly deposit <b id="vMonthly">₹10,000</b>
+          <input type="range" id="monthly" min="1000" max="100000" step="1000" value="10000"></label>
+        <label>Time period <b id="vYears">5 years</b>
+          <input type="range" id="years" min="1" max="20" step="1" value="5"></label>
+        <label>Interest rate <b id="vRate">7.1% p.a.</b>
+          <input type="range" id="rate" min="3" max="9" step="0.1" value="7.1"></label>
+      </div>
+    </div>
+    <div class="result reveal">
+      <small>Your money could become</small>
+      <div class="r-amt" id="rTotal">₹0</div>
+      <div class="r-split"><div><small>You invest</small><b id="rInvest">₹0</b></div><div><small>Interest earned</small><b id="rGain">₹0</b></div></div>
+      <svg class="chart" viewBox="0 0 400 140" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6ff3d" stop-opacity=".55"/><stop offset="1" stop-color="#c6ff3d" stop-opacity="0"/></linearGradient></defs><path id="area" fill="url(#g)"/><path id="line" fill="none" stroke="#c6ff3d" stroke-width="3" stroke-linecap="round"/></svg>
+      <p class="fine">Illustrative projection using monthly compounding. Not a guarantee of returns.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AI ASSISTANT -->
+<section class="assistant" id="assistant">
+  <div class="container assist-grid">
+    <div class="assist-copy">
+      <span class="eyebrow">Fraz AI</span>
+      <h2 class="reveal">Ask your bank <em>anything.</em></h2>
+      <p class="lead reveal">Grounded in Frazbank's own policies, with cited answers, private data masking and built-in safety guardrails. If it doesn't know, it says so.</p>
+      <ul class="checks reveal">
+        <li>Answers cited from approved bank policy</li>
+        <li>PII masked before it ever reaches the model</li>
+        <li>Explains your transactions in plain English</li>
+      </ul>
+    </div>
+    <div class="assistant-cta">
+      <div class="assistant-preview">
+        <span class="ai-av">F</span>
+        <div><b>Fraz AI · your bank’s assistant</b><p>Policy answers with citations, transaction explanations and safety guardrails.</p></div>
+      </div>
+      <button class="btn btn-lime btn-lg" type="button" data-open-assistant>Try the live assistant <span aria-hidden="true">↗</span></button>
+      <small>Sign in to ask about your own transactions. If the gateway is offline, try the local demo.</small>
+    </div>
+  </div>
+</section>
+
+<!-- UNDER THE HOOD -->
+<section class="under-hood" id="under-the-hood">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Built for a real banking workflow</span>
+      <h2>Under the <em>hood.</em></h2>
+      <p class="lead">A gateway routes each request to an isolated service. Hover or focus a service to trace its connections.</p>
+    </div>
+    <div class="service-map-card">
+      <div class="map-caption"><span class="map-live-dot"></span> Frazbank service map <small>Hover or focus a service to highlight its data path</small></div>
+      <div class="service-map-scroll">
+        <svg class="service-map" data-service-map viewBox="0 0 1000 500" role="img" aria-labelledby="mapTitle mapDescription">
+          <title id="mapTitle">Frazbank service architecture</title>
+          <desc id="mapDescription">The gateway routes to authentication, customer, account, transaction, card, notification, document and AI services. Service-specific Postgres databases, RabbitMQ, Azure Blob, Qdrant and Azure OpenAI support their workloads.</desc>
+          <defs>
+            <marker id="mapArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"></path></marker>
+          </defs>
+          <g class="service-links" fill="none" stroke="currentColor" marker-end="url(#mapArrow)">
+            <path class="service-link" data-flow="gateway auth" d="M500 94L90 170"></path>
+            <path class="service-link" data-flow="gateway customer" d="M500 94L210 170"></path>
+            <path class="service-link" data-flow="gateway account" d="M500 94L330 170"></path>
+            <path class="service-link" data-flow="gateway transaction" d="M500 94L450 170"></path>
+            <path class="service-link" data-flow="gateway card" d="M500 94L570 170"></path>
+            <path class="service-link" data-flow="gateway notification" d="M500 94L690 170"></path>
+            <path class="service-link" data-flow="gateway document" d="M500 94L810 170"></path>
+            <path class="service-link" data-flow="gateway ai-assistant" d="M500 94L930 170"></path>
+            <path class="service-link" data-flow="auth postgres" d="M90 218L250 350"></path>
+            <path class="service-link" data-flow="customer postgres" d="M210 218L270 350"></path>
+            <path class="service-link" data-flow="account postgres" d="M330 218L290 350"></path>
+            <path class="service-link" data-flow="transaction postgres" d="M450 218L310 350"></path>
+            <path class="service-link" data-flow="card postgres" d="M570 218L330 350"></path>
+            <path class="service-link" data-flow="notification postgres" d="M690 218L350 350"></path>
+            <path class="service-link" data-flow="document postgres" d="M810 218L370 350"></path>
+            <path class="service-link" data-flow="ai-assistant postgres" d="M930 218L385 350"></path>
+            <path class="service-link" data-flow="transaction rabbitmq" d="M450 218L660 350"></path>
+            <path class="service-link" data-flow="rabbitmq notification" d="M690 350L690 218"></path>
+            <path class="service-link" data-flow="document azure-blob" d="M810 218L825 350"></path>
+            <path class="service-link" data-flow="ai-assistant qdrant" d="M930 218L870 430"></path>
+            <path class="service-link" data-flow="ai-assistant azure-openai" d="M930 218L930 350"></path>
+          </g>
+          <g class="service-node gateway" data-service="gateway" tabindex="0" role="button" aria-label="Gateway service">
+            <rect x="424" y="38" width="152" height="56" rx="16"></rect><text x="500" y="72" text-anchor="middle">API gateway</text>
+          </g>
+          <g class="service-node" data-service="auth" tabindex="0" role="button" aria-label="Authentication service">
+            <rect x="48" y="170" width="84" height="48" rx="13"></rect><text x="90" y="199" text-anchor="middle">Auth</text>
+          </g>
+          <g class="service-node" data-service="customer" tabindex="0" role="button" aria-label="Customer service">
+            <rect x="168" y="170" width="84" height="48" rx="13"></rect><text x="210" y="199" text-anchor="middle">Customer</text>
+          </g>
+          <g class="service-node" data-service="account" tabindex="0" role="button" aria-label="Account service">
+            <rect x="288" y="170" width="84" height="48" rx="13"></rect><text x="330" y="199" text-anchor="middle">Account</text>
+          </g>
+          <g class="service-node" data-service="transaction" tabindex="0" role="button" aria-label="Transaction service">
+            <rect x="408" y="170" width="84" height="48" rx="13"></rect><text x="450" y="199" text-anchor="middle">Transaction</text>
+          </g>
+          <g class="service-node" data-service="card" tabindex="0" role="button" aria-label="Card service">
+            <rect x="528" y="170" width="84" height="48" rx="13"></rect><text x="570" y="199" text-anchor="middle">Card</text>
+          </g>
+          <g class="service-node" data-service="notification" tabindex="0" role="button" aria-label="Notification service">
+            <rect x="648" y="170" width="84" height="48" rx="13"></rect><text x="690" y="199" text-anchor="middle">Notification</text>
+          </g>
+          <g class="service-node" data-service="document" tabindex="0" role="button" aria-label="Document service">
+            <rect x="768" y="170" width="84" height="48" rx="13"></rect><text x="810" y="199" text-anchor="middle">Document</text>
+          </g>
+          <g class="service-node ai-node" data-service="ai-assistant" tabindex="0" role="button" aria-label="AI assistant service">
+            <rect x="888" y="170" width="84" height="48" rx="13"></rect><text x="930" y="199" text-anchor="middle">AI assistant</text>
+          </g>
+          <text class="map-layer-label" x="30" y="303">EVENTS + DATA</text>
+          <g class="service-node infra" data-service="postgres" tabindex="0" role="button" aria-label="Postgres database per service">
+            <rect x="215" y="350" width="180" height="54" rx="15"></rect><text x="305" y="373" text-anchor="middle">Postgres</text><text x="305" y="390" text-anchor="middle" class="node-subtitle">database per service</text>
+          </g>
+          <g class="service-node infra" data-service="rabbitmq" tabindex="0" role="button" aria-label="RabbitMQ event broker">
+            <rect x="610" y="350" width="160" height="54" rx="15"></rect><text x="690" y="383" text-anchor="middle">RabbitMQ</text>
+          </g>
+          <g class="service-node infra" data-service="azure-blob" tabindex="0" role="button" aria-label="Azure Blob document storage">
+            <rect x="775" y="350" width="100" height="54" rx="15"></rect><text x="825" y="373" text-anchor="middle">Azure</text><text x="825" y="390" text-anchor="middle" class="node-subtitle">Blob</text>
+          </g>
+          <g class="service-node infra" data-service="qdrant" tabindex="0" role="button" aria-label="Qdrant vector store">
+            <rect x="775" y="424" width="100" height="50" rx="15"></rect><text x="825" y="454" text-anchor="middle">Qdrant</text>
+          </g>
+          <g class="service-node infra" data-service="azure-openai" tabindex="0" role="button" aria-label="Azure OpenAI model">
+            <rect x="885" y="350" width="100" height="54" rx="15"></rect><text x="935" y="373" text-anchor="middle">Azure</text><text x="935" y="390" text-anchor="middle" class="node-subtitle">OpenAI</text>
+          </g>
+          <text class="map-caption-svg" x="30" y="450">Each service owns its data; AI retrieval is grounded in approved documents.</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="hood-grid">
+      <section class="rag-card" aria-labelledby="ragTitle">
+        <div class="hood-card-head"><span class="eyebrow">Retrieval-augmented generation</span><h3 id="ragTitle">From a policy file to a cited answer</h3></div>
+        <ol class="rag-steps">
+          <li><span>01</span><b>Blob</b><small>Approved policy document</small></li>
+          <li><span>02</span><b>Chunk</b><small>Split into useful passages</small></li>
+          <li><span>03</span><b>Embed</b><small>Represent passage meaning</small></li>
+          <li><span>04</span><b>Qdrant</b><small>Index searchable vectors</small></li>
+          <li><span>05</span><b>Retrieve</b><small>Find relevant passages</small></li>
+          <li><span>06</span><b>Grounded answer</b><small>Respond with a citation</small></li>
+        </ol>
+        <p class="rag-footnote">If retrieval cannot support an answer, the assistant says it could not find the information in bank documents.</p>
+      </section>
+      <section class="guardrail-card" aria-labelledby="guardrailTitle">
+        <div class="hood-card-head"><span class="eyebrow">Safety by design</span><h3 id="guardrailTitle">Guardrails at every step</h3></div>
+        <ul class="guardrails">
+          <li><b>PII masking</b><span>Sensitive inputs are masked before model use.</span></li>
+          <li><b>Injection block</b><span>Prompt attacks are rejected and audited.</span></li>
+          <li><b>Scope check</b><span>Banking questions only; no actions or advice.</span></li>
+          <li><b>Grounding</b><span>Answers rely on retrieved policy passages.</span></li>
+          <li><b>Content filter</b><span>Unsafe model output is screened.</span></li>
+          <li><b>No leakage</b><span>Account and transaction access is owner-scoped.</span></li>
+          <li><b>Disclaimer</b><span>Answers are informational, not financial advice.</span></li>
+          <li><b>Audit log</b><span>Requests carry correlation IDs for tracing.</span></li>
+          <li><b>Rate limit</b><span>Per-user limits reduce abuse and overload.</span></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="loved container">
+  <div class="sec-head reveal"><span class="eyebrow">Loved by thousands</span><h2>Real people. <em>Real relief.</em></h2></div>
+  <div class="quotes">
+    <figure class="quote reveal"><blockquote>“Transfers land before I've put my phone down. I haven't visited a branch in two years.”</blockquote><figcaption><span class="ico" style="--c:#c6ff3d;color:#111">P</span><div><b>Priya S.</b><small>Product designer</small></div></figcaption></figure>
+    <figure class="quote reveal" style="--d:.12s"><blockquote>“The savings vaults finally got me to save for my own business. The round-ups are genius.”</blockquote><figcaption><span class="ico" style="--c:#8b7bff">R</span><div><b>Rohit M.</b><small>Founder</small></div></figcaption></figure>
+    <figure class="quote reveal" style="--d:.24s"><blockquote>“Asking the assistant about fees and limits beats waiting on hold, every single time.”</blockquote><figcaption><span class="ico" style="--c:#ff8a65">A</span><div><b>Ananya K.</b><small>Engineer</small></div></figcaption></figure>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq container" id="faq">
+  <div class="sec-head reveal"><span class="eyebrow">FAQ</span><h2>Good questions, <em>straight answers.</em></h2></div>
+  <div class="acc">
+    <details class="reveal" open><summary>Is there a minimum balance?</summary><p>No. Frazbank Zero accounts have no minimum balance and no maintenance fee.</p></details>
+    <details class="reveal"><summary>How fast are transfers?</summary><p>Transfers between Frazbank accounts are instant. Every request carries a unique ID so retries are never charged twice.</p></details>
+    <details class="reveal"><summary>Is my money and data safe?</summary><p>Yes. Sessions use signed tokens, access is strictly role-based and you can only ever see your own accounts. Sensitive data is masked in AI features.</p></details>
+    <details class="reveal"><summary>Can the AI assistant move my money?</summary><p>No. It can explain, answer and look things up, but it never initiates transactions on its own.</p></details>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="open">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div class="orb orb-c"></div>
+      <h2>Ready for a bank <em>you'll love?</em></h2>
+      <p>Open your account in under 3 minutes. No paperwork, no branch visits.</p>
+      <form class="signup" id="signup">
+        <input type="email" required placeholder="Enter your email" aria-label="Email">
+        <button class="btn btn-lime btn-lg magnetic" type="submit">Get started</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container foot-grid">
+    <div><a href="#top" class="logo"><span class="logo-mark"><i></i><i></i></span>Frazbank</a><p>Modern banking, beautifully simple.</p></div>
+    <div><h4>Product</h4><a href="#features">Features</a><a href="#cards">Cards</a><a href="#grow">Savings</a></div>
+    <div><h4>Company</h4><a href="#">About</a><a href="#">Careers</a><a href="#">Press</a></div>
+    <div><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a></div>
+  </div>
+  <div class="container foot-bot"><span>© 2026 Frazbank. Demo project, not a real bank.</span><span>Made with care.</span></div>
+</footer>
+
+<div id="assistantWidgetHost"></div>
+<script src="script.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>

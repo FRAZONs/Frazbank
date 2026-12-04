@@ -1,0 +1,25 @@
+Frazbank Savings Account Policy (SAMPLE DOCUMENT, version 1.0, training use only)
+
+1. Purpose
+This policy describes how Frazbank savings accounts work for retail customers.
+
+2. Eligibility
+Savings accounts are open to resident individuals aged 18 or older who have completed KYC verification.
+Minors may hold a junior savings account only through a parent or legal guardian.
+
+3. Minimum balance
+The minimum average monthly balance for a standard Frazbank savings account is INR 10,000.
+Students and senior citizens (aged 60 or above) have a reduced minimum balance of INR 2,500.
+If the average monthly balance falls below the minimum, a shortfall fee of INR 150 per month is charged.
+
+4. Interest
+Interest is calculated on the daily closing balance and credited quarterly.
+The standard savings interest rate is 3.5 percent per annum. Balances above INR 1,000,000 earn 4.0 percent per annum.
+
+5. Withdrawals
+Customers may make up to 5 free cash withdrawals per month at Frazbank branches and partner ATMs.
+Each additional withdrawal is charged according to the Fee Schedule.
+
+6. Dormant accounts
+An account with no customer-initiated transaction for 24 months is classified as dormant.
+Dormant accounts can be reactivated by completing a re-KYC at any branch.

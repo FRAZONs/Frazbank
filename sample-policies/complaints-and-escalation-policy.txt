@@ -1,0 +1,20 @@
+Frazbank Complaints and Escalation Policy (SAMPLE DOCUMENT, version 1.0, training use only)
+
+1. How to complain
+Customers can raise a complaint through the Frazbank app, at any branch, by email to the support team, or by calling the helpline.
+
+2. Response times
+Frazbank acknowledges every complaint within 2 working days and aims to resolve it within 15 working days.
+
+3. Escalation levels
+Level 1: Branch or customer care officer.
+Level 2: Grievance Redressal Officer, if the complaint is not resolved within 15 working days.
+Level 3: The banking ombudsman, if the customer is not satisfied with the Level 2 response or receives no reply within 30 days.
+
+4. Human assistance
+Customers can ask for a human representative at any time, including while using the AI assistant.
+The AI assistant records this request for follow-up. It does not make credit, fee-waiver or dispute decisions.
+
+5. Know Your Customer (KYC)
+Customers must complete KYC with proof of identity and address before opening an account.
+KYC details must be refreshed every 2 years for high-risk customers and every 10 years for low-risk customers.

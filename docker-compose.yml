@@ -1,0 +1,247 @@
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: services/api-gateway/Dockerfile
+    command: uvicorn bank_services.gateway:app --host 0.0.0.0 --port 8000
+    ports: ["8000:8000"]
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      AI_RATE_LIMIT_PER_MINUTE: ${AI_RATE_LIMIT_PER_MINUTE:-10}
+      AUTH_SERVICE_URL: http://auth-service:8000
+      CUSTOMER_SERVICE_URL: http://customer-service:8000
+      ACCOUNT_SERVICE_URL: http://account-service:8000
+      TRANSACTION_SERVICE_URL: http://transaction-service:8000
+      NOTIFICATION_SERVICE_URL: http://notification-service:8000
+      DOCUMENT_SERVICE_URL: http://document-service:8000
+      AI_SERVICE_URL: http://ai-assistant-service:8000
+      CARD_SERVICE_URL: http://card-service:8000
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5500,http://localhost:8080,http://127.0.0.1:5500,http://127.0.0.1:8080}
+    depends_on:
+      auth-service: {condition: service_healthy}
+      customer-service: {condition: service_healthy}
+      account-service: {condition: service_healthy}
+      transaction-service: {condition: service_healthy}
+      document-service: {condition: service_healthy}
+      ai-assistant-service: {condition: service_healthy}
+      notification-service: {condition: service_healthy}
+      card-service: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  web:
+    build: {context: ., dockerfile: services/web/Dockerfile}
+    ports: ["8080:80"]
+    depends_on:
+      gateway: {condition: service_healthy}
+
+  auth-service:
+    build: {context: ., dockerfile: services/auth-service/Dockerfile}
+    command: uvicorn bank_services.auth:app --host 0.0.0.0 --port 8000
+    environment:
+      DATABASE_URL: postgresql+psycopg://bank:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@auth-db:5432/auth
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?Set INTERNAL_SERVICE_TOKEN in .env}
+      BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:-}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-bank}:${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in .env}@rabbitmq:5672/
+    depends_on:
+      auth-db: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+    healthcheck: &app-health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  customer-service:
+    build: {context: ., dockerfile: services/customer-service/Dockerfile}
+    command: uvicorn bank_services.customer:app --host 0.0.0.0 --port 8000
+    environment:
+      DATABASE_URL: postgresql+psycopg://bank:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@customer-db:5432/customer
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+    depends_on: {customer-db: {condition: service_healthy}}
+    healthcheck: *app-health
+
+  card-service:
+    build: {context: ., dockerfile: services/card-service/Dockerfile}
+    command: uvicorn bank_services.card:app --host 0.0.0.0 --port 8000
+    environment:
+      DATABASE_URL: postgresql+psycopg://bank:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@card-db:5432/card
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?Set INTERNAL_SERVICE_TOKEN in .env}
+      ACCOUNT_SERVICE_URL: http://account-service:8000
+    depends_on:
+      card-db: {condition: service_healthy}
+      account-service: {condition: service_healthy}
+    healthcheck: *app-health
+
+  account-service:
+    build: {context: ., dockerfile: services/account-service/Dockerfile}
+    command: uvicorn bank_services.account:app --host 0.0.0.0 --port 8000
+    environment:
+      DATABASE_URL: postgresql+psycopg://bank:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@account-db:5432/account
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?Set INTERNAL_SERVICE_TOKEN in .env}
+    depends_on: {account-db: {condition: service_healthy}}
+    healthcheck: *app-health
+
+  transaction-service:
+    build: {context: ., dockerfile: services/transaction-service/Dockerfile}
+    command: uvicorn bank_services.transaction:app --host 0.0.0.0 --port 8000
+    environment:
+      DATABASE_URL: postgresql+psycopg://bank:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@transaction-db:5432/transaction
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?Set INTERNAL_SERVICE_TOKEN in .env}
+      ACCOUNT_SERVICE_URL: http://account-service:8000
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-bank}:${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in .env}@rabbitmq:5672/
+    depends_on:
+      transaction-db: {condition: service_healthy}
+      account-service: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+    healthcheck: *app-health
+
+  notification-service:
+    build: {context: ., dockerfile: services/notification-service/Dockerfile}
+    command: uvicorn bank_services.notification:app --host 0.0.0.0 --port 8000
+    environment:
+      DATABASE_URL: postgresql+psycopg://bank:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@notification-db:5432/notification
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?Set INTERNAL_SERVICE_TOKEN in .env}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-bank}:${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in .env}@rabbitmq:5672/
+    depends_on:
+      notification-db: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+    healthcheck: *app-health
+
+  document-service:
+    build: {context: ., dockerfile: services/document-service/Dockerfile}
+    command: uvicorn bank_services.document:app --host 0.0.0.0 --port 8000
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?Set INTERNAL_SERVICE_TOKEN in .env}
+      AZURE_STORAGE_CONNECTION_STRING: ${AZURE_STORAGE_CONNECTION_STRING:-}
+      AZURE_STORAGE_CONTAINER: ${AZURE_STORAGE_CONTAINER:-bank-policies}
+    healthcheck: *app-health
+
+  ai-assistant-service:
+    build: {context: ., dockerfile: services/ai-assistant-service/Dockerfile}
+    command: uvicorn bank_services.ai_assistant:app --host 0.0.0.0 --port 8000
+    environment:
+      DATABASE_URL: postgresql+psycopg://bank:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@ai-db:5432/ai_assistant
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?Set INTERNAL_SERVICE_TOKEN in .env}
+      TRANSACTION_SERVICE_URL: http://transaction-service:8000
+      QDRANT_URL: http://qdrant:6333
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+      AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION:-}
+      AZURE_OPENAI_CHAT_MODEL: ${AZURE_OPENAI_CHAT_MODEL:-gpt-5-nano}
+      AZURE_OPENAI_CHAT_DEPLOYMENT: ${AZURE_OPENAI_CHAT_DEPLOYMENT:-}
+      AZURE_OPENAI_EMBEDDING_DEPLOYMENT: ${AZURE_OPENAI_EMBEDDING_DEPLOYMENT:-}
+      AZURE_STORAGE_CONNECTION_STRING: ${AZURE_STORAGE_CONNECTION_STRING:-}
+      AZURE_STORAGE_CONTAINER: ${AZURE_STORAGE_CONTAINER:-bank-policies}
+      CHUNK_SIZE_TOKENS: ${CHUNK_SIZE_TOKENS:-600}
+      CHUNK_OVERLAP_TOKENS: ${CHUNK_OVERLAP_TOKENS:-80}
+      TOP_K: ${TOP_K:-4}
+      SIMILARITY_THRESHOLD: ${SIMILARITY_THRESHOLD:-0.75}
+      TEMPERATURE: ${TEMPERATURE:-0.2}
+      TOP_P: ${TOP_P:-1.0}
+      PROMPT_VARIANT: ${PROMPT_VARIANT:-structured}
+      MAX_OUTPUT_TOKENS: ${MAX_OUTPUT_TOKENS:-500}
+      MAX_INPUT_CHARS: ${MAX_INPUT_CHARS:-2000}
+      AZURE_CHAT_INPUT_PRICE_PER_1M: ${AZURE_CHAT_INPUT_PRICE_PER_1M:-}
+      AZURE_CHAT_OUTPUT_PRICE_PER_1M: ${AZURE_CHAT_OUTPUT_PRICE_PER_1M:-}
+      AZURE_EMBEDDING_PRICE_PER_1M: ${AZURE_EMBEDDING_PRICE_PER_1M:-}
+    depends_on:
+      ai-db: {condition: service_healthy}
+      qdrant: {condition: service_healthy}
+      transaction-service: {condition: service_healthy}
+    healthcheck: *app-health
+
+  auth-db: &postgres
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: bank
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+      POSTGRES_DB: auth
+    volumes: [auth-data:/var/lib/postgresql/data]
+    healthcheck: &pg-health
+      test: ["CMD-SHELL", "pg_isready -U bank"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  customer-db:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: bank
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+      POSTGRES_DB: customer
+    volumes: [customer-data:/var/lib/postgresql/data]
+  card-db:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: bank
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+      POSTGRES_DB: card
+    volumes: [card-data:/var/lib/postgresql/data]
+  account-db:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: bank
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+      POSTGRES_DB: account
+    volumes: [account-data:/var/lib/postgresql/data]
+  transaction-db:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: bank
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+      POSTGRES_DB: transaction
+    volumes: [transaction-data:/var/lib/postgresql/data]
+  notification-db:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: bank
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+      POSTGRES_DB: notification
+    volumes: [notification-data:/var/lib/postgresql/data]
+  ai-db:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: bank
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+      POSTGRES_DB: ai_assistant
+    volumes: [ai-data:/var/lib/postgresql/data]
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-bank}
+      RABBITMQ_DEFAULT_PASS: "${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in .env}"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  qdrant:
+    image: qdrant/qdrant:v1.12.1
+    volumes: [qdrant-data:/qdrant/storage]
+    healthcheck:
+      test: ["CMD", "bash", "-c", "echo > /dev/tcp/127.0.0.1/6333"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  card-data:
+  auth-data:
+  customer-data:
+  account-data:
+  transaction-data:
+  notification-data:
+  ai-data:
+  qdrant-data:

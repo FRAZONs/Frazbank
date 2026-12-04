@@ -1,0 +1,24 @@
+Frazbank Fee Schedule (SAMPLE DOCUMENT, version 1.0, training use only)
+
+1. Card fees
+Debit card annual fee: INR 500 (waived when the customer spends INR 50,000 or more in a year).
+Replacement card fee: INR 300.
+Overseas card transactions: a foreign currency markup of 3.5 percent of the transaction amount applies,
+plus a fixed international transaction fee of INR 100 per transaction.
+International usage must be enabled in the Cards section of the app before an overseas payment will work.
+
+2. ATM fees
+Partner ATM withdrawals beyond the 5 free monthly withdrawals: INR 21 per withdrawal.
+Cash withdrawal at non-partner ATMs: INR 25 per withdrawal.
+
+3. Account fees
+Minimum balance shortfall fee (standard savings account): INR 150 per month.
+Paper statement fee: INR 100 per statement. Digital statements are free.
+Cheque book of 25 leaves: INR 150.
+
+4. Transfer fees
+Transfers between Frazbank accounts: free.
+Instant interbank transfer up to INR 25,000: INR 5. Above INR 25,000: INR 15.
+
+5. Changes to fees
+Frazbank gives customers at least 30 days written notice before any fee increase.

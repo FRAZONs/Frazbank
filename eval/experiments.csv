@@ -1,0 +1,6 @@
+date,id,model_deployment,region,variable,configuration,question_count,accuracy,format_compliance,consistency,retrieval_hit_rate,unsupported_statements,mean_chat_prompt_tokens,mean_completion_tokens,mean_embedding_tokens,estimated_usd_per_1000,mean_latency_ms,conclusion
+2026-12-04,E1,gpt-5-nano,,PROMPT_VARIANT,PROMPT_VARIANT=plain,12,1.0,1.0,,1.0,,448.0,755.8,,,3152.4,
+2026-12-04,E1,gpt-5-nano,,PROMPT_VARIANT,PROMPT_VARIANT=plain,12,0.917,1.0,,1.0,,448.0,736.0,,,3452.5,
+2026-12-04,E1,gpt-5-nano,,PROMPT_VARIANT,PROMPT_VARIANT=structured,12,0.917,1.0,,0.75,,459.3,448.7,,,2236.2,
+2026-12-04,E1,gpt-5-nano,,PROMPT_VARIANT,PROMPT_VARIANT=few-shot,12,0.917,1.0,,0.75,,490.3,354.3,,,2304.1,
+2026-12-04,E4,gpt-5-nano,,TOP_K,TOP_K=2,12,1.0,1.0,,1.0,,508.0,874.0,,,3167.5,

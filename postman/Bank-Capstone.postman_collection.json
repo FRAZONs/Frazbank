@@ -1,0 +1,459 @@
+{
+  "info": {
+    "name": "Bank GenAI Capstone",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "accountId",
+      "value": ""
+    },
+    {
+      "key": "otherAccountId",
+      "value": ""
+    },
+    {
+      "key": "accountNumber",
+      "value": "482190347761"
+    },
+    {
+      "key": "cardId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Transfer retry (run after Transfer; same requestId)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/transactions/transfer",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "******"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"from_account_id\":\"{{accountId}}\",\"to_account_id\":\"{{otherAccountId}}\",\"amount\":\"50.00\",\"requestId\":\"demo-request-0001\"}"
+        }
+      }
+    },
+    {
+      "name": "Lookup recipient account (masked)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/accounts/lookup?account_number={{accountNumber}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "******"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Issue card for account",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/cards",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "******"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"account_id\":\"{{accountId}}\"}"
+        }
+      }
+    },
+    {
+      "name": "List cards",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/cards",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "******"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Update card controls",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/cards/{{cardId}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "******"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"frozen\":true,\"online_enabled\":false,\"international_enabled\":false,\"daily_limit\":\"25000.00\"}"
+        }
+      }
+    },
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/register",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"customer@example.com\",\"password\":\"ChangeThisPassword123\"}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"customer@example.com\",\"password\":\"ChangeThisPassword123\"}"
+        }
+      }
+    },
+    {
+      "name": "Create profile",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/customers",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"full_name\":\"Sample Customer\",\"phone\":\"9876543210\"}"
+        }
+      }
+    },
+    {
+      "name": "Get profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/customers/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Open savings account",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/accounts",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"account_type\":\"SAVINGS\"}"
+        }
+      }
+    },
+    {
+      "name": "List accounts",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/accounts",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Get account",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/accounts/{{accountId}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Deposit",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/transactions/deposit",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"account_id\":\"{{accountId}}\",\"amount\":\"1000.00\"}"
+        }
+      }
+    },
+    {
+      "name": "Withdraw",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/transactions/withdraw",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"account_id\":\"{{accountId}}\",\"amount\":\"100.00\"}"
+        }
+      }
+    },
+    {
+      "name": "Transfer",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/transactions/transfer",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"from_account_id\":\"{{accountId}}\",\"to_account_id\":\"{{otherAccountId}}\",\"amount\":\"50.00\",\"requestId\":\"demo-request-0001\"}"
+        }
+      }
+    },
+    {
+      "name": "Statement",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/accounts/{{accountId}}/statement?from=2026-01-01T00:00:00Z&to=2026-12-31T23:59:59Z",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Notifications",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/notifications",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "List policy documents (ADMIN)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/documents",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Upload policy document (ADMIN)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/documents",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete policy document (ADMIN)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/documents/sample-policy.txt",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Trigger ingestion (ADMIN)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/ai/ingest",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AI policy chat",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/ai/chat",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"question\":\"What is the minimum savings balance?\"}"
+        }
+      }
+    },
+    {
+      "name": "AI transaction explanation",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/ai/explain-transactions",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"account_id\":\"{{accountId}}\",\"limit\":3,\"question\":\"Explain my last three transactions\"}"
+        }
+      }
+    },
+    {
+      "name": "AI audit trail and usage summary (ADMIN)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/ai/audit?limit=50",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "description": "Summary tiles (requests, blocked, refused, not found, tokens, cost) plus recent audit records. ADMIN only. Add &group=blocked to filter. Question text is never stored; user ids are shortened."
+      }
+    },
+    {
+      "name": "Service health (ADMIN)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/system/health",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "description": "Probes every downstream service /health through the gateway. ADMIN only. overall is ok or degraded."
+      }
+    }
+  ]
+}

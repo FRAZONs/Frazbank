@@ -1,0 +1,21 @@
+Frazbank Card Dispute Procedure (SAMPLE DOCUMENT, version 1.0, training use only)
+
+1. When to raise a dispute
+Customers may dispute a card transaction they did not authorise, a duplicate charge, an incorrect amount,
+or a payment for goods or services not received.
+
+2. Time limit
+A dispute must be raised within 60 days of the transaction date.
+Unauthorised transactions reported within 3 working days of the customer receiving the alert carry zero customer liability.
+
+3. How to raise a dispute
+Use the Cards section of the Frazbank app or call the 24-hour helpline. The customer should freeze the card immediately
+if it is lost, stolen, or if fraud is suspected.
+
+4. Investigation timeline
+Frazbank acknowledges the dispute within 2 working days and aims to resolve it within 30 days.
+A temporary credit is given within 10 working days for unauthorised transactions while the investigation continues.
+
+5. Outcome
+If the dispute is upheld, the amount is credited back to the account. If it is rejected, Frazbank explains the reason in writing
+and the customer may escalate under the Complaints and Escalation Policy.
